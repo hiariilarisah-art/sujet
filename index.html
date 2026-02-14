@@ -1,0 +1,761 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVE EXAMENS • GÉOGRAPHIE L1 • JAH KOB</title>
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eaf0f5;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1e2b3c;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .archive-container {
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        /* MOT DE PASSE - overlay */
+        .password-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 20, 40, 0.9);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.4s;
+        }
+
+        .password-card {
+            background: white;
+            max-width: 440px;
+            width: 90%;
+            padding: 2.5rem 2rem;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 2px solid #cddbe9;
+        }
+
+        .password-card i {
+            font-size: 4rem;
+            color: #1b4a6b;
+            margin-bottom: 1rem;
+        }
+
+        .password-card h2 {
+            font-weight: 600;
+            color: #0b2a40;
+            margin-bottom: 0.25rem;
+        }
+
+        .creator-badge {
+            background: #ebf3fa;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 1rem 0 1.5rem;
+            font-weight: 600;
+            color: #004070;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #b3c9df;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            outline: none;
+            transition: 0.2s;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .password-input:focus {
+            border-color: #1b4a6b;
+            box-shadow: 0 0 0 3px rgba(27,74,107,0.2);
+        }
+
+        .btn-unlock {
+            background: #1b4a6b;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid #1b4a6b;
+        }
+
+        .btn-unlock:hover {
+            background: #0f3450;
+            border-color: #0b2a40;
+        }
+
+        .error-msg {
+            color: #b91c1c;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* CONTENU PRINCIPAL (caché au début) */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .main-content.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        /* en-tête avec logo */
+        .header {
+            background: linear-gradient(145deg, #ffffff, #f5faff);
+            border-radius: 60px 60px 30px 30px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 30px -10px rgba(0,45,70,0.15);
+            border: 1px solid #d3e3f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo-geo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-geo i {
+            font-size: 3.2rem;
+            color: #004d7c;
+            background: #e1effb;
+            padding: 1rem;
+            border-radius: 50%;
+        }
+
+        .logo-geo h1 {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #0b2a3f;
+        }
+
+        .creator-tag {
+            background: #1b4a6b;
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 14px rgba(0,60,120,0.3);
+        }
+
+        .creator-tag i {
+            margin-right: 8px;
+            color: #ffd966;
+        }
+
+        .subhead {
+            width: 100%;
+            color: #2a4d6e;
+            font-size: 1.1rem;
+            border-top: 2px dashed #b5cfE5;
+            padding-top: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* grille des sujets */
+        .exam-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .exam-section {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 15px 30px -8px rgba(0,30,50,0.12);
+            border: 1px solid #dae6f0;
+            transition: 0.1s;
+        }
+
+        .exam-section:hover {
+            border-color: #9fbad3;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f3a57;
+            border-bottom: 3px solid #c9ddec;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .section-title i {
+            font-size: 2rem;
+            color: #2c6289;
+        }
+
+        .exam-block {
+            background: #fafdff;
+            border-radius: 28px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #dbe8f2;
+            box-shadow: inset 0 1px 4px #ffffff, 0 4px 8px rgba(0, 30, 50, 0.05);
+        }
+
+        .exam-header {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #003057;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .exam-header .badge {
+            background: #1b4a6b;
+            color: white;
+            font-size: 0.85rem;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .exam-content {
+            white-space: pre-wrap;
+            font-family: 'Inter', monospace;
+            font-size: 1rem;
+            color: #1e3a5f;
+            background: #f2f9ff;
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid #c4d7e8;
+            line-height: 1.7;
+        }
+
+        .exam-content p {
+            margin: 0.5rem 0;
+        }
+
+        /* respect des listes et schémas (textes) */
+        .exam-content i, .exam-content b {
+            color: #004b7c;
+        }
+
+        hr {
+            border: 2px solid #bfd6e9;
+            margin: 2rem 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: #dbeafe;
+            border-radius: 80px;
+            color: #1a405b;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="archive-container">
+        <!-- PAGE DE VERROUILLAGE -->
+        <div id="passwordOverlay" class="password-overlay">
+            <div class="password-card">
+                <i class="fas fa-globe-africa"></i>
+                <h2>ARCHIVE GÉOGRAPHIE L1</h2>
+                <div class="creator-badge">
+                    <i class="fas fa-feather"></i> créateur JAH KOB
+                </div>
+                <p style="margin-bottom: 1.5rem; color:#1e3b5a;">Accès protégé · entrer le mot de passe</p>
+                <input type="password" id="passwordInput" class="password-input" placeholder="Mot de passe" autofocus>
+                <button class="btn-unlock" id="unlockBtn"><i class="fas fa-lock-open"></i> DÉVERROUILLER</button>
+                <div id="errorMsg" class="error-msg"></div>
+                <p style="margin-top: 1.2rem; font-size:0.9rem;">(mot de passe : JAHKOB)</p>
+            </div>
+        </div>
+
+        <!-- CONTENU PRINCIPAL (protégé) -->
+        <div id="mainContent" class="main-content">
+            <!-- en-tête avec logo + créateur -->
+            <div class="header">
+                <div class="logo-geo">
+                    <i class="fas fa-mountain"></i>
+                    <i class="fas fa-water"></i>
+                    <h1>EXAMENS · GÉOGRAPHIE L1</h1>
+                </div>
+                <div class="creator-tag">
+                    <i class="fas fa-map-pin"></i> JAH KOB
+                </div>
+                <div class="subhead">
+                    <i class="fas fa-archive"></i> Collection intégrale des sujets · session normale, rattrapage, repêchage · 2013-2022
+                </div>
+            </div>
+
+            <!-- Grille des sujets (tout le contenu du PDF, mot pour mot) -->
+            <div class="exam-grid" id="examGrid">
+                <!-- Chaque bloc reprend une page ou un sujet, organisé par matière. 
+                     On suit l'ordre d'apparition dans le PDF pour ne rien omettre. -->
+                
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-earth-europe"></i> LITHOSPHERE - HYDROSPHERE (session normale L1S1)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">HYDROSPHERE <span class="badge">coeff 1 · 1h</span></div>
+                        <div class="exam-content">DEUX QUESTIONS OBLIGATOIRES: COEFFICIENT 1 DUREE 1HOO première question : note sur 10 Schématisez et donnez les caractéristiques qui définissent les grands ensembles du relief sous marin.
+Deuxième question: note sur 10
+Définissez les mots suivants:
+1- Bathyscaphe 2- Rift 3- Vagues 4. Courants marins 5- Schématisez une zone de subduction et les formes qu'elle engendre.</div>
+                    </div>
+                    <div class="exam-block">
+                        <div class="exam-header">LITHOSPHERE <span class="badge">coeff 2 · 1h30</span></div>
+                        <div class="exam-content">Première question : note sur 20
+Schématisez et donnez les caractéristiques qui définissent les grands ensembles du relief en milieu continental
+Deuxième question: note sur 20
+Définissez les mots suivants:
+1- Géomorphologie 2- Gravimétrle 3- Courants de convection 4- Facteurs d'élaboration d'un relief continental 5- Phénomène de capture 6- Tectonique 7- Relief de cuesta 8- Schématisez une faille verticale conforme et faille normale contraire 9- Schématisez un escarpement double 10- cas d' inadaptation</div>
+                    </div>
+                </div>
+
+                <!-- Page 2 : POPULATION, ESPACE & SOCIÉTÉ -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-people-group"></i> POPULATION, ESPACE & SOCIÉTÉ</div>
+                    <div class="exam-block">
+                        <div class="exam-header">Épreuve de POPULATION, ESPACE & SOCIÉTÉ (Durée 3 heures) <span class="badge">Tous les sujets à traiter</span></div>
+                        <div class="exam-content">Population (sur 4 points) Dites en quelques phrases, les principaux aspects actuels de la mortalité infantile a Madagascar.
+Milieu Rural (sur 4 points) Caractérisee le rendement. la productivité la densite agricole e tle niveau de vie des espoete de culture surbruli de /'Afrliue tropicale.
+Sujet 3 Miliciu Urbain (sur 12 points) Plus de la moitié de la population mondiale actuelle se trouve dans les villes. En tenant compte de ce constat:
+• le rythme d’urbanisation est- il pareil pour toutes les régions du globe? Justiliez votre réponse. Sinon, quelles sont les conséquences sur le classement mondial des</div>
+                    </div>
+                </div>
+
+                <!-- Page 3 : MALAGASY session rattrapage -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-language"></i> MALAGASY (L1 rattrapage)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">MENTION GEOGRAPHIE LICENCE 1 · SESSION DE RATTRAPAGE · Durée:2 heures</div>
+                        <div class="exam-content">Miainga amin'ny fahalalana azonao nandritra ny taom-pianarana sy ny fikarohana manokana natacnao.
+1"- Ampitahao amin'ny antsoina hoe Angano ny antsoina hoe Fedra. jandalana 15 roha betsaka indrindra)
+2' Omeo ny faribolana anankiray ao amin'ny fedran'ibonia,ka:
+a) Tanisao ny singa mamorona ny faribolana,
+b) Omeo ny eva dindon'ny faribolana,
+c) Mbola mitoetra mandraka ankehitriny ve, araka ny hevitrao, ny kolontsaina voalaza ao amin'ny b ? Hamarino amin'ny alalan'ny ohatra ny valin-teninao.</div>
+                    </div>
+                </div>
+
+                <!-- Page 4 : MALAGASY (autre sujet) -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-feather"></i> MALAGASY (L1 normal ?)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">UNIVERSITE D'ANTANANARIVO  ARTS,LETTRES ET SCIENCES HUMAINES  MENTION GEOGRAPHIE  LICENCE !  MALAGASY Duree:2 heures</div>
+                        <div class="exam-content">Miainga amin'ny fahalalana azonao nandritra ny taom-pianarana sy ny fikarohana manokana natannao.
+1')Omeo ny lalanan'ny zava-boary sy ny lalanan'ny kolontsaina araka ny ahitana azy avy,teo amin'Andriambahoaka atsimo,andrefana,atsinanana,avaratra ary Andriambahoaka afovuan'ny fany. Hamarino ny valin-teninao.(Isa 8)
+2")Manonicza faribolana 4 mampiseho ampahany amin'ny fizotry ny tantaran'Tbonia ku manumeza lohatcny sy fanazavana momba azy avy tsirairay. (fsa 8)
+F)Omeo ny hevitry ny anarana hoe  Iboniamasoboniamanoro.(Isa4)</div>
+                    </div>
+                </div>
+
+                <!-- Page 5-6 : ESPACES URBAINS DANS LE MONDE -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-city"></i> ESPACES URBAINS DANS LE MONDE</div>
+                    <div class="exam-block">
+                        <div class="exam-header">ANNEE UNIVERSITAIRE 2019-2020  «ESPACES URBAINS DANS LE MONDE» SESSION NORMALE</div>
+                        <div class="exam-content">1) Définir une MEGAPOLE  (2 pts)
+2) Donnez d'exemples:  (3 pts).
+- Une mégapole européenne
+- Une asiatique
+- Une africaine
+3) Les villes millionnaires ont évolué dans le temps et dans l'espace depuis le XIXe siècle.Pourquoi? (12 pts)
+4) Qualite rédactionnelle de votre travail  (3 pts)</div>
+                    </div>
+                </div>
+
+                <!-- Page 7 : MALAGASY (répétition) mais on conserve -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-repeat"></i> MALAGASY (autre session)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">Université d'Antananarivo 2019 FACULTE DES LETTRES MENTION GEOGRAPHIE SESSION DE RATTRAPAGES LICENCE 1 MALAGASY Duree:2h</div>
+                        <div class="exam-content">Miainga amin'ny fahalalana azonao nandritra nytaom pianarana sy ny fikarohana manokana aataonan,1"- Ampitahao amin'ny antsoina hoe Angano ny antsoine hoe Fedra. (andalans 15 raha betsaka indrindra)
+2 Omeo ny faribolana anankiray ao amin'ay fedran'ibonia,ka: a) Tanisao ny singa mamorona ny faribodana, bi Omeo ny eva dindon'ny faribolana, c) Mbola mitoetra mandraka ankehitriny ve, araka ny hevitrao, ny kolontsaina voalaza ao arin'ny b ? Hamárino amin'ny alalan'ny ohatra ny valin tenmao.</div>
+                    </div>
+                </div>
+
+                <!-- Page 8 : EC ATMOSPHERE session repechage -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-wind"></i> EC ATMOSPHERE</div>
+                    <div class="exam-block">
+                        <div class="exam-header">LMAINE ART LETTRES ET SCIENCES HUMAINES  Annee universitaire 2017-2018  Mention GEOGRAPHIE  ECATMOSPHERE  Session de repechage  12 octobre 2018</div>
+                        <div class="exam-content">Deux sujets obligatoires
+1-Donner les definitions : Ozone / Capacite hygrometrique / Centre d'action / Cellule de Ferrel / Mousson
+II-Etude thermodynamique de l'atmosphere
+Soit une particule d'air P dont la pression est de 900hPa, la température de 23°C et la quantité de vapeur d'eau réellement contenue dans l'air est de10g/kg d'air sec. C'est une particule d'air humide non saturée.
+2- calculer l'humidité de l'atmosphere maximale de P
+3-quelle est la température potentielle?
+4- point 10°C
+5-quelle est la température potentielle pseudoadiabatique du thermomètre mouillé?
+6-quelle est la température pseudoadiabatique du thermometre mouille
+7-quelle est la température du point de rosee?
+8-quelles sont les températures réelles de P a 8hPa ct a 7hPa</div>
+                    </div>
+                </div>
+
+                <!-- Page 9 : LITHOSPHERE session repechage -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-mountain"></i> LITHOSPHERE repêchage</div>
+                    <div class="exam-block">
+                        <div class="exam-header">ANNE UNIVERSITAIRE 2021-2022  ALSH- MENTION GEOGRAPHIE  EXAMEN DE LITHOSPHERE-SESSION DE REPECHAGE  Deux questions obligatoires</div>
+                        <div class="exam-content">PREMIERE QUESTION
+Donner la definition des mots suivants:
+1- Zone de subduction
+2- Riviere cataclinale
+3.Rapport entre systeme hydrographique et structure. Qu'est-ce qu'on entend par cas d'ADAPTATION
+4- Quels sont les trois grands ensembles de relief trouves sur les continents
+5- Graben
+DEUXIEME QUESTION
+Faites le commentaire du profil ci-apres sur les plans topographique, structural et morphologique</div>
+                    </div>
+                </div>
+
+                <!-- Page 10 : INITIATION AUX SCIENCES DE L'ENVIRONNEMENT -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-leaf"></i> ENVIRONNEMENT</div>
+                    <div class="exam-block">
+                        <div class="exam-header">ALSH Année universitaire Université d'Antananarivo Session:Normal -des Lettres et Sciences Humaines Niveau:L1 MENTION GEOGRAPHIE Année universitaire:2019-2020 L1 Session normale Durée:2 heures INITIATION AUX SCIENCES DE L'ENVIRONNEMENT</div>
+                        <div class="exam-content">1- Définir les termes suivants: (8pts)
+• Compétition
+• Amplitude ecologique.
+• Humus.
+• Minéralisation
+2- Expliquer le principe de base de la chaine alimentaire.
+3- Définir les types de plantes selon leur besoin en lumière.</div>
+                    </div>
+                </div>
+
+                <!-- Page 11 : MALAGASY répétition (identique page 4) mais on garde -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-language"></i> MALAGASY (copie page 11)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">UNIVERSITE D'ANTANANARIVO ARTS,LETTRES ET SCIENCES HUMAINES MENTION GEOGRAPHIE LICENCE 1 MALAGASY Duree:2 heures</div>
+                        <div class="exam-content">Miainga amin'ny fahalalana azonao nandritra ny taom-pianarana sy ny fikarohana manokana nataonao
+I)Omeo oy lalanan'ny zava-Boary sy ny lalanan'ny kolantsaina araka ny ahitana azy avy,teo amin'Andriambahoaka atsimo,andrefana.atsinanana,avaratra ary Andriambahoaka afovoan'ny tany. Hamarino ny valin-teninao.(Isa 8)
+2') Manomeza faribolana 4 mampiseho ampahany amin'ny fizotry ny tantaran'lbonia ary monomeza lohateny fanazavana momba azy avy tsirairay.(isa 8)
+3- Omeo ny hevitry ny anarana hoe Iboniamasoiboniamanoro. (Isa 4)</div>
+                    </div>
+                </div>
+
+                <!-- Page 12 : définitions diverses (géomorphologie, etc.) -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-list"></i> DÉFINITIONS / SCHÉMAS</div>
+                    <div class="exam-block">
+                        <div class="exam-content">1. Geomorphologie 2. Biotope 3. Isotanie 4. Plateau 5. Plann stratigraphique 6. Plan de faille 7. Schematisez une faille vertical conforme et une faltle normale conforme 8. Quelles sont les formes derivees d'une structure tabulaire 9. Roches sedimentaire 10. Phenomene de capture
+
+Durée:2h
+Note sur 10)- Donner la definition des mots suivants:
+1. Geomorphologie 2- Biotope 3. Isotanie 4- Plateau 5- Plann stratigraphique 6- Plan de faille 7- Schematisez une faille vertical conforme et une faltle normale conforme 8- Quelles sont les formes derivees d'une structure tabulaire 9- Roches sedimentaire 10- Phenomene de capture
+II- question (Note sur 10F Faites le commentaire du profi ci- après sur les plans topographique, structural et morphologique</div>
+                    </div>
+                </div>
+
+                <!-- Page 13 : EC ATMOSPHERE repêchage -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-cloud-sun"></i> ATMOSPHERE (repêchage)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">Session de repêchage EC ATMOSPHERE Duree:2h</div>
+                        <div class="exam-content">donner les définitions (10 point)
+Force de Coriolis / Cyclone / Vent dominant / Lumiere visible / Effet de foehn
+II-Commentaire de carte synoptique (10 points)</div>
+                    </div>
+                </div>
+
+                <!-- Page 14 : EC ATMOSPHERE session normale (thermodynamique) -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-temperature-high"></i> ATMOSPHERE normale</div>
+                    <div class="exam-block">
+                        <div class="exam-header">DOMAINE ARTS. LETTRES ET SCIENCES HUMAINES MENTION GEOGRAPHIE EC ATMOSPHERE Session normale Durée:2h Coefficient:1</div>
+                        <div class="exam-content">I-Donnez les definitions (10 points)
+Onde électromagnetique / Gaz a effet de serre / Chaleur Latente / Front / Zone de convergence intertropicale
+II-Etude themodynamique de l'atmosphere (10 points)
+1-Quelle est la capacite hygrometrique maximale de cette particule d'air? 2. Calculez son humidite relative 3. Quelle est sa temperature potentielle? 4- Trouvez son point de condensation (pression, temperature, altitude) 5- Quelle est la temperature potentielle pseudoadiabatique du thermometre mouille? 6- Quelle est la temperature pseudoadiabatique du thermometre mouille? 7- Trouvez la température du point de rosée. 8- Quelle est la température réelle de A à 800hPa et a 700hPa? 9- Pourquoi en haute altitude, les adiabatiques seches et saturées sont-elles asymptote?</div>
+                    </div>
+                </div>
+
+                <!-- Page 15 : définitions + schémas -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-draw-polygon"></i> GÉOMORPHOLOGIE</div>
+                    <div class="exam-block">
+                        <div class="exam-content">1- Pent 2- Phenomene de capture 3- Geomorphologie dynamique 4- Stratigraphie
+5- Pentage:
+6- Relief de cuesta 7-Schematisez un escarpement de ligne de faille fossilise 8- Schematisez une faille normale contraire et une faille verticale conforme 9- Roches sedimentaire 10-Schematisez une echelle de resistance de roche avec dur successions couche de couche tendre
+deuxième question (Note sur 10)- Faites un commentaire du profil ci-apres sur les plans topographique, structural et morphologique</div>
+                    </div>
+                </div>
+
+                <!-- Page 16 : définitions atmosphère + stabilité -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-wind"></i> ATMOSPHÈRE</div>
+                    <div class="exam-block">
+                        <div class="exam-content">1) donnez les définitions des mots suivantes (10 points)
+-Vapeur d'eau -Cellule de Ferrel -Vent géostrophique -Gaz à effet de serre -Isobare
+2) expliquez (5 points)
+-Masse d'air instable
+-Masse d'air stable
+3) quels sont les étapes ou les conditions pour qu'un masse d'air se condense? (5 points)</div>
+                    </div>
+                </div>
+
+                <!-- Page 17 : LITHOSPHERE repêchage (déjà vu mais on garde) -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-history"></i> LITHOSPHERE (repêchage 2017-18)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">ANNEE UNIVERSITAIRE 2017-2018 ALSH MENTION GEOGRAPHIE EXAMEN DE LITHOSPHERE- SESSION DE REPECHAGE DEUX QUESTIONS OBLIGATOIRES Durée:2h</div>
+                        <div class="exam-content">Premiere question (Note sur 10)- Donner la definition des mots suivants: 1- Geomorphologie 2- Biotope 3. Isostasie 4. Plateau 5- Plan stratigraphique 6- Plan de faille 7. Schématiser une faille verticale conforme et une faille normale conforme 8- Quelles sont les formes derivées d'une structure tabulaire 9- Roches sedimentaire 10- Phenomene de capture
+Deuxieme question (Note sur 10)- Faites le commentaire du profil ci- apres sur les plans topographique, structural et morphologique</div>
+                    </div>
+                </div>
+
+                <!-- Page 18 : HYDROSPHERE normale -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-water"></i> HYDROSPHERE normale</div>
+                    <div class="exam-block">
+                        <div class="exam-header">HYDROSPHERE:EXAMEN SESSION NORMALE DEUX QUESTIONS OBLIGATOIRES: coefficient 1 durée 2h</div>
+                        <div class="exam-content">Première question : DEFINITION DES MOTS ou REPONSE (sur 10)
+1- Cycle de l'eau 2- Méthode acoustique 3- Eléments constitutifs des marges continentales 4- Les courants marins 5- Capacité calorifique des eaux marines
+Deuxième question: THEME ( sur 10)
+Expliquez les mouvements de divergence des plaques:
+1- Appellations 2- Manifestations 3- Conséquences avec des schémas</div>
+                    </div>
+                </div>
+
+                <!-- Page 19 : LITHOSPHERE normale -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-mountain"></i> LITHOSPHERE normale</div>
+                    <div class="exam-block">
+                        <div class="exam-header">ANNEE UNIVERSITAIRE 2019-2020 ALSH MENTION GEOGRAPHIE EXAMEN DE LITHOSPHERE-SESSION NORMALE DEUX QUESTIONS OBLIGATOIRES Durée:2h</div>
+                        <div class="exam-content">Première question (Note sur 10)- Etapes à suivre pour réaliser un profil topographique (5 points) Etapes à suivre pour réaliser un profil géologique (5 points)
+Deuxième question (Note sur 10)- Donnez la définition des mots suivants:
+1- Relief de cuesta 2- Phénomène de surimposition 3- Géomorphologie dynamique 4- Tectonique 5-Terme morphologique pour indiquer un plateau en relief de cuesta 6- Faille 7-Plan stratigraphique supérieur 8- Zone de subduction 9- Synéclise 10-Définition et schéma d'une surface de contact</div>
+                    </div>
+                </div>
+
+                <!-- Page 20 : LITHOSPHERE-HYDROSPHERE (déjà en début) mais on garde -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-layer-group"></i> LITHOSPHERE - HYDROSPHERE (session normale L1S1)</div>
+                    <div class="exam-block">
+                        <div class="exam-content">ALSH MENTION GEOGRAPHIE LITHOSPHERE - HYDROSPHERE EXAMEN SESSION NORMALE L1 S1
+HYDROSPHERE DEUX QUESTIONS OBLIGATOIRES: COEFFICIENT 1 DUREE 1 HOO première question : note sur 10 Schématisez et donnez les caractéristiques qui définissent les grands ensembles du relief sous marin. Deuxième question : note sur 10 Définissez les mots suivants : 1- Bathyscaphe 2- Rift 3- Vagues 4- Courants marins 5- Schématisez une zone de subduction et les formes qu'elle engendre.
+LITHOSPHERE DEUX QUESTIONS OBLIGATOIRES: COEFFICIENT 2 DUREE 1 H30 Première question : note sur 20 Schématisez et donnez les caractéristiques qui définissent les grands ensembles du relief en milieu continental Deuxième question : note sur 20 Définissez les mots suivants : 1- Géomorphologie 2- Gravimétrie 3- Courants de convection 4- Facteurs d'élaboration d'un relief continental 5- Phénomène de capture 6- Tectonique 7- Relief de cuesta 8- Schématisez une faille verticale conforme et faille normale contraire 9- Schématisez un escarpement double 10- Cas d'inadaptation</div>
+                    </div>
+                </div>
+
+                <!-- Page 21-22 : HYDROSPHERE normale (convergence) -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-merge"></i> HYDROSPHERE (convergence)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">HYDROSPHERE:EXAMEN SESSION NORMAL DEUX QUESTIONS OBLIGATOIRES:coefficient 1 durée 1h30</div>
+                        <div class="exam-content">Première question: DEFINITION DES MOTS ou REPONSE ( sur10)
+1- Difference entre mer et ocean
+2- Bathyscaphe:
+3- Eléments constitutifs des cuvettes océaniques
+4- Mouvements eustatiques
+5- Régulateur thermique
+Deuxième question : THEME ( sur 10)
+Expliquez les mouvements de convergence des plaques:
+1- Appellations
+2- Manifestations
+3- Conséquences avec des schémas</div>
+                    </div>
+                </div>
+
+                <!-- Page 23 : LITHOSPHERE & HYDROSPHERE repêchage -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-recycle"></i> LITHOSPHERE-HYDROSPHERE repêchage</div>
+                    <div class="exam-block">
+                        <div class="exam-header">ANNEE UNIVERSITAIRE 2019-2020 ALSH MENTION GEOGRAPHIE EXAMEN DE LITHOSPHERE ET HYDROSPHERE-SESSION DE REPECHAGE Durée:2h</div>
+                        <div class="exam-content">TOUTES LES QUESTIONS SONT OBLIGATOIRES
+Lithosphere
+Plan détaillé d'un commentaire de profil complet en relief continental (note sur 8)
+Donner la définition des mots suivants (note sur4): .Roche métamorphique .Lithologie
+Hydrosphère
+Expliquer le cycle de l'eau (note sur 4) • Caractéristiques des marges continentales (note sur 4)</div>
+                    </div>
+                </div>
+
+                <!-- Page 24 : DEUXIEME SUJET 2013-14 (Litho+Atmo) -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-flask"></i> DEUXIEME SUJET session normale 2013-14</div>
+                    <div class="exam-block">
+                        <div class="exam-content">A-QUESTION DE COURS:LITHOSPHERE-HYDROSPHERE (sur 20) FACTEURS D'ELABORATION DU RELIEF EN MILIEU TERRESTRE
+B- T.D.:ATMOSPHERE (sur 20)
+Soit une particule d'air A dont la pression est de 900 hPa et la température 23°C la quantite de vapeur contenue dans cette particule est de 10 g/kg d'air sec.
+1-Quelle est la capacite hygrometrique maximale de cette particule d'air ?
+2 Calculer l'humidite relative U
+3-Quelle est sa temperature potentielle ?
+4-Chercher son point de condensation.
+5-Quelle est la température potentielle de la vapeur d'air ?
+7-Quelle est la température du point de rosée ?
+8 Quelle est la température de cette particule à 800 hPa? 9 Quelle est sa température à 700 hPa? et à 790 hPa?</div>
+                    </div>
+                </div>
+
+                <!-- Page 25 : question 7-9 (suite) -->
+                <div class="exam-section">
+                    <div class="exam-block">
+                        <div class="exam-content">7. Trouvez la température du point de rosée. 8- Quelle est la température réelle de A à 850hPa et à 750hPa? 9- Pourquoi en haute altitude, les adiabatiques seches et saturées sont-t-elles asymptote?</div>
+                    </div>
+                </div>
+
+                <!-- Page 26 : ATMOSPHERE normale (identique page 14) -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-copy"></i> ATMOSPHERE normale (redite)</div>
+                    <div class="exam-block">
+                        <div class="exam-content">DOMAINE Arts. Lettres et Sciences Humaines Mention Geographie ECATMOSPHERE Session normale Durée:2h Coefficient:1
+I-Donnez les definitions (10 points) Onde électromagnetique / Gaz a effet de serre / Chaleur Latente / Front / Zone de convergence intertropicale
+II-Etude themodynamique de l'atmosphere (10 point)
+1-Quelle est la capacite hygrometrique maximale de cette particule d'air? 2. Calculez son humidite relative 3. Quelle est sa temperature potentielle? 4- Trouvez son point de condensation (pression, temperature, altitude) 5- Quelle est la temperature potentielle pseudoadiabatique du thermometre mouille? 6- Quelle est la temperature pseudoadiabatique du thermomètre mouille? 7- Trouvez la température du point de rosée. 8- Quelle est la température réelle de A à 800hPa et a 700hPa? 9- Pourquoi en haute altitude, les adiabatiques seches et saturées sont-elles asymptote?</div>
+                    </div>
+                </div>
+
+                <!-- Page 27 : ENVIRONNEMENT 2018-19 -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-seedling"></i> ENVIRONNEMENT 2018-19</div>
+                    <div class="exam-block">
+                        <div class="exam-header">MENTION GEOGRAPHIE Année universitaire: 2018-2019 L1 Session normale Durée: 2 heures ENVIRONNEMENT</div>
+                        <div class="exam-content">1. Définir les termes suivants:(8pts) • Biotope. • Biocénose. • Facteur écologique. • Amplitude écologique.
+2- Expliquer les processus de formation du sol : (12pts) • Altération de la roche mère. • Activités biologiques et apports de matières organiques. • Mécanisme de mise en place des horizons. • Les types de sols.</div>
+                    </div>
+                </div>
+
+                <!-- Page 28 : ENVIRONNEMENT 2019-20 -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-tree"></i> ENVIRONNEMENT 2019-20</div>
+                    <div class="exam-block">
+                        <div class="exam-header">INITIATION AUX SCIENCES DE L'ENVIRONNEMENT (déjà vu mais on garde)</div>
+                        <div class="exam-content">1- Définir les termes suivants: (8pts) • Compétition • Amplitude ecologique. • Humus. • Minéralisation
+2- Expliquer le principe de base de la chaine alimentaire. 3- Définir les types de plantes selon leur besoin en lumière.</div>
+                    </div>
+                </div>
+
+                <!-- Page 29 : ATMOSPHERE avec émagramme -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-chart-line"></i> ATMOSPHERE (émagramme)</div>
+                    <div class="exam-block">
+                        <div class="exam-header">A-QUESTION DE COURS:LITHOSPHERE-HYDROSPHERE Expliquez la structure interne du globe terrestre
+B-T.D.:ATMOSPHERE
+Soit une particule d'air M dont la pression est de 930 hPa. La température est de 16°C et la quantité de vapeur d'eau réellement contenue dans la particule d'air est=5g/kg.
+Utilisez l'émagramme pour trouver:
+1-Rw=capacité hygrometrique 2-U =humidité relative 3-Ow=température potentielle 4- Le point de condensation de la particule d'air 5- La température de condensation 6- Ø'w = la température potentielle pseudoadiabatique du thermomètre mouillé 7-Tw=la température du thermomètre mouillé 8-Td=la température du point de rosée 9- La température réelle si on soulève d'une manière adiabatique la particule d'air jusqu'au niveau de 650 hPa.</div>
+                    </div>
+                </div>
+
+                <!-- Page 30 : HYDROSPHERE exploration -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-ship"></i> HYDROSPHERE exploration</div>
+                    <div class="exam-block">
+                        <div class="exam-header">Universite d'Antananarivo Domaine Arts, Lettres et Sciences Humaines Année Universitaire 2019-2020 Niveau:L1 EC:Hydrosphere</div>
+                        <div class="exam-content">Deux questions obligatoires:
+1. Ces dernières décennies, la connaissance des fonds marins et de leur origine a fait des progrès remarquables. Quels sont les différents moyens d'exploration utilisés par les chercheurs pour étudier ces immensités?
+2- Schématiser les différents éléments du relief sous-marin.</div>
+                    </div>
+                </div>
+
+                <!-- Page 31 : répétition L1 S1 -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-rotate-left"></i> L1 S1 (redite)</div>
+                    <div class="exam-block">
+                        <div class="exam-content">EXAMEN SESSION NORMALE L1 S1 HYDROSPHERE DEUX QUESTIONS OBLIGATOIRES:COEFFICIENT 1 DUREE 1HOO première question: note sur 10 Schématisez et donnez les caractéristiques qui définissent les grands ensembles du relief sous marin. Deuxième question:note sur 10 Définissez les mots suivants: 1- Bathyscaphe 2- Rift 3- Vagues 4- Courants marins 5- Schématisez une zone de subduction et les formes qu'elle engendre. LITHOSPHERE DEUX QUESTIONS OBLIGATOIRES:COEFFICIENT 2 DUREE 1H30 Première question: note sur 20 Schématisez et donnez les caractéristiques qui définissent les grands ensembles du relief en milieu continental Deuxième question: note sur 20 Définissez les mots suivants: 1- Géomorphologie 2- Gravimetrle 3- Courants de convection 4- Facteurs d'élaboration d'un relief continental 5- Phénomène de capture 6- Tectonique 7- Relief de cuesta 8- Schématisez une faille verticale conforme et faille normale contraire 9- Schématisez un escarpement double 10- Cas d'inadaptation</div>
+                    </div>
+                </div>
+
+                <!-- Page 32 : IFES intégration -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-globe"></i> IFES</div>
+                    <div class="exam-block">
+                        <div class="exam-header">Epreuve de IFES (Durée 3heures, Coef.1) Un sujet à traiter sur les deux proposés</div>
+                        <div class="exam-content">Sujet 1. L'intégration internationale s'effectue à deux niveaux différents: intégration régionale et intégration mondiale. Il y a là une contradiction qui peut s'exprimer sous forme de question : comment des Etats intégrés régionalement peuvent-ils participer a la mondialisation? Montrez que cette contradiction n'est qu'apparente.
+Comment appréciez-vous les aspects de l'activité économique à Madagascar ?</div>
+                    </div>
+                </div>
+
+                <!-- Page 33 : LITHOSPHERE (définitions) -->
+                <div class="exam-section">
+                    <div class="section-title"><i class="fas fa-list-ul"></i> LITHOSPHERE (dernière page)</div>
+                    <div class="exam-block">
+                        <div class="exam-content">1- Méthode acoustique 2- Tsunami 3. Mouvements eustatiques 4- Régulateur thermique 5. Schématisez une zone des Dorsales et les formes qu'elle engendre
+LITHOSPHERE DEUX QUESTIONS OBLIGATOIRES: coefficient 2 durée 1h30
+Première question: note sur 20 Plan détaillé d'un commentaire d'un profil complet en relief continental
+Deuxième question: note sur 20
+Définissez les mots suivants
+1- Relief 2- Flexure 3- Phénomène d'antécédence 4- Géomorphologie structurale 5- Lithologie 6- Relief de coteau 7. Schématisez un escarpement de ligne de faille fossilisé 8. Schématisez une faille inverse conforme et une faille verticale contraire 9. Roches éruptives 10- Schématisez une surface de contact</div>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <i class="fas fa-copyright"></i> JAH KOB · ARCHIVE GÉOGRAPHIE L1 · TOUS LES SUJETS INTÉGRÉS
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('passwordOverlay');
+        const mainContent = document.getElementById('mainContent');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMsg = document.getElementById('errorMsg');
+        const correctPassword = "JAHKOB"; // Mot de passe selon consigne
+
+        unlockBtn.addEventListener('click', function() {
+            if (passwordInput.value === correctPassword) {
+                overlay.style.display = 'none';
+                mainContent.classList.add('visible');
+            } else {
+                errorMsg.textContent = 'Mot de passe incorrect. Réessayez.';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                unlockBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
